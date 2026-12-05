@@ -85,7 +85,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: 49px; /* altura da navbar fixa no celular */
   scroll-padding-bottom: 84px;
   -webkit-text-size-adjust: 100%;
 }
@@ -274,10 +274,16 @@ h3 {
 }
 
 /* Header */
+/* Navbar fixa. No celular a 1ª linha (marca + botão, 64px) sai da tela
+   e só a linha de seções continua presa no topo. */
 .site-header {
+  position: sticky;
+  top: -64px;
+  z-index: 50;
   background-color: var(--bg-obsidian);
   color: var(--ink-light);
-  padding-block: 16px;
+  padding-top: 12px;
+  border-bottom: 1px solid rgba(248, 247, 244, 0.14);
 }
 
 .header-inner {
@@ -285,6 +291,8 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  flex-wrap: wrap;
+  row-gap: 8px;
 }
 
 .wordmark {
@@ -300,13 +308,42 @@ h3 {
 }
 
 .header-nav {
-  display: none;
+  display: flex;
+  order: 3;
+  position: relative;
+  flex: 0 0 calc(100% + var(--gutter) * 2);
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.header-nav::-webkit-scrollbar { display: none; }
+
+.header-nav a {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding-inline: 6px;
+  border-bottom: 2px solid transparent;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-light-muted);
+  text-decoration: none;
+}
+
+.header-nav a[aria-current] {
+  color: var(--ink-light);
+  border-bottom-color: var(--gold);
 }
 
 .btn-header {
   min-height: 44px;
   padding: 10px 16px;
   font-size: 0.9375rem;
+  white-space: nowrap;
 }
 
 /* 1. HERO (Mobile-First) */
@@ -1499,26 +1536,44 @@ h3 {
 /* ==========================================================================
    Breakpoints Progressivos: Tablet (768px) e Desktop (1120px)
    ========================================================================== */
+/* Telas muito estreitas: marca e botão precisam caber na mesma linha */
+@media (max-width: 359px) {
+  .header-inner { column-gap: 8px; }
+  .wordmark { font-size: 0.9375rem; }
+  .btn-header { padding-inline: 10px; font-size: 0.8125rem; }
+}
+
 @media (min-width: 768px) {
   html {
     scroll-padding-bottom: 0;
   }
 
+  .site-header {
+    top: 0;
+    padding-block: 8px;
+  }
+
+  html {
+    scroll-padding-top: 61px;
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+  }
+
   .header-nav {
-    display: flex;
-    align-items: center;
+    order: 0;
+    flex: 0 1 auto;
     gap: 20px;
+    margin-inline: 0;
+    padding-inline: 0;
   }
 
   .header-nav a {
-    display: inline-flex;
-    align-items: center;
+    flex: none;
     min-height: 44px;
     padding-inline: 4px;
     font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--ink-light-muted);
-    text-decoration: none;
   }
 
   .header-nav a:hover {
@@ -1661,6 +1716,11 @@ h3 {
   .site-footer {
     padding-bottom: 56px;
   }
+}
+
+/* Tablet em pé: sem a marca, o menu cabe inteiro ao lado do botão */
+@media (min-width: 768px) and (max-width: 899px) {
+  .wordmark { display: none; }
 }
 
 @media (min-width: 1120px) {
@@ -1842,7 +1902,7 @@ h3 {
               </p>
             </div>
             <footer class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/img/avatar-camila.webp" alt="Foto de Camila Ferreira" width="44" height="44" loading="lazy" decoding="async">
+              <img class="testimonial-avatar" src="assets/img/avatar-camila.webp?v=8e41c00d" alt="Foto de Camila Ferreira" width="44" height="44" loading="lazy" decoding="async">
               <div class="testimonial-meta">
                 <strong class="testimonial-name">Camila Ferreira, 26 anos</strong>
                 <span class="testimonial-role">Aprovada no Exame CFC · SP</span>
@@ -1868,7 +1928,7 @@ h3 {
               </p>
             </div>
             <footer class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/img/avatar-rafael.webp" alt="Foto de Rafael Mendes" width="44" height="44" loading="lazy" decoding="async">
+              <img class="testimonial-avatar" src="assets/img/avatar-rafael.webp?v=a6a9d10a" alt="Foto de Rafael Mendes" width="44" height="44" loading="lazy" decoding="async">
               <div class="testimonial-meta">
                 <strong class="testimonial-name">Rafael Mendes, 29 anos</strong>
                 <span class="testimonial-role">Contador em formação · MG</span>
@@ -1894,7 +1954,7 @@ h3 {
               </p>
             </div>
             <footer class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/img/avatar-lucas.webp" alt="Foto de Lucas Oliveira" width="44" height="44" loading="lazy" decoding="async">
+              <img class="testimonial-avatar" src="assets/img/avatar-lucas.webp?v=3eb4f234" alt="Foto de Lucas Oliveira" width="44" height="44" loading="lazy" decoding="async">
               <div class="testimonial-meta">
                 <strong class="testimonial-name">Lucas Oliveira, 24 anos</strong>
                 <span class="testimonial-role">Aprovado no Exame CFC · PR</span>
@@ -1920,7 +1980,7 @@ h3 {
               </p>
             </div>
             <footer class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/img/avatar-juliana.webp" alt="Foto de Juliana Costa" width="44" height="44" loading="lazy" decoding="async">
+              <img class="testimonial-avatar" src="assets/img/avatar-juliana.webp?v=aa438abc" alt="Foto de Juliana Costa" width="44" height="44" loading="lazy" decoding="async">
               <div class="testimonial-meta">
                 <strong class="testimonial-name">Juliana Costa, 31 anos</strong>
                 <span class="testimonial-role">Analista Contábil · RJ</span>
@@ -1946,7 +2006,7 @@ h3 {
               </p>
             </div>
             <footer class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/img/avatar-matheus.webp" alt="Foto de Matheus Almeida" width="44" height="44" loading="lazy" decoding="async">
+              <img class="testimonial-avatar" src="assets/img/avatar-matheus.webp?v=4e232679" alt="Foto de Matheus Almeida" width="44" height="44" loading="lazy" decoding="async">
               <div class="testimonial-meta">
                 <strong class="testimonial-name">Matheus Almeida, 22 anos</strong>
                 <span class="testimonial-role">Formando em Ciências Contábeis · BA</span>
@@ -1972,7 +2032,7 @@ h3 {
               </p>
             </div>
             <footer class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/img/avatar-beatriz.webp" alt="Foto de Beatriz Santos" width="44" height="44" loading="lazy" decoding="async">
+              <img class="testimonial-avatar" src="assets/img/avatar-beatriz.webp?v=64ded60c" alt="Foto de Beatriz Santos" width="44" height="44" loading="lazy" decoding="async">
               <div class="testimonial-meta">
                 <strong class="testimonial-name">Beatriz Santos</strong>
                 <span class="testimonial-role">Aprovada no Exame CFC · SC</span>
@@ -2466,6 +2526,6 @@ h3 {
   </dialog>
 
   <script src="js/tracking.js?v=85ced8dc" defer></script>
-  <script src="js/main.js?v=5eff0e20" defer></script>
+  <script src="js/main.js?v=f60da611" defer></script>
 </body>
 </html>

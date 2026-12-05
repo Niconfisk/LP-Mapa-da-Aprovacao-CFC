@@ -430,7 +430,45 @@
     });
   }
 
+  // Destaca na navbar a seção que está na tela
+  function initSectionNav() {
+    const nav = document.querySelector('.header-nav');
+    if (!nav) return;
+    const items = Array.from(nav.querySelectorAll('a[href^="#"]'))
+      .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+      .filter((item) => item.section);
+    let current;
+    let scheduled = false;
+
+    const update = () => {
+      scheduled = false;
+      const line = window.innerHeight * 0.4;
+      const active = items.find(({ section }) => {
+        const box = section.getBoundingClientRect();
+        return box.top <= line && box.bottom > line;
+      });
+      if (active === current) return;
+      if (current) current.link.removeAttribute('aria-current');
+      current = active;
+      if (!current) return;
+      current.link.setAttribute('aria-current', 'location');
+      // em telas estreitas, traz o item ativo para o meio da barra
+      nav.scrollLeft = current.link.offsetLeft - (nav.clientWidth - current.link.offsetWidth) / 2;
+    };
+
+    const schedule = () => {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    schedule();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initSectionNav();
     syncOfferConfig();
     initHeroVsl();
     initShowcaseAndLightbox();
