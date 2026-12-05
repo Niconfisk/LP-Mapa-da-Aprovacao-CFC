@@ -1,0 +1,45 @@
+# ------------------------------------------------------------------
+# Deploy (Vercel): só as duas versões vão para o repositório
+#   /LP-27/  -> landing page de R$ 27
+#   /LP-37/  -> landing page de R$ 37
+# ------------------------------------------------------------------
+
+# Cópia de trabalho na raiz (versão antiga, duplicada de LP-27)
+/index.html
+/css/
+/js/
+/assets/
+
+# Versão antiga (47)
+/Mapa da Aprovação CFC-47/
+
+# Produto pago e bônus: NÃO publicar (ficariam públicos no Vercel).
+# A entrega é feita pela Cakto.
+*.pdf
+
+# Ferramentas de IA / agentes / design (locais)
+.agents/
+.codex/
+.impeccable/
+.taste-skill/
+.claude/
+.cursor/
+
+# Vercel
+.vercel/
+
+# Node (caso entre build no futuro)
+node_modules/
+npm-debug.log*
+
+# Ambiente / segredos
+.env
+.env.*
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
