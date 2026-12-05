@@ -14,37 +14,37 @@
 
   const PREVIEW_PAGES = [
     {
-      src: 'assets/img/preview-edital-regras.webp',
+      src: 'assets/img/preview-edital-regras.webp?v=c4206d24',
       alt: 'Página 3 do Mapa da Aprovação CFC: regras oficiais do Edital 3/2026',
       title: 'Página 3 · Regras Oficiais do Edital 3/2026',
       text: 'Resumo conferido do edital publicado em 05/10/2026: 50 questões (A–D), aprovação com 25 pontos, calculadoras permitidas (HP 12C, Casio FX-82MS) e horários oficiais.'
     },
     {
-      src: 'assets/img/preview-plano-14dias.webp',
+      src: 'assets/img/preview-plano-14dias.webp?v=233abd8d',
       alt: 'Página 4 do Mapa da Aprovação CFC: plano estratégico e cronograma de 14 dias',
       title: 'Página 4 · Prioridades e Cronograma de 14 Dias',
       text: 'Classificação das 13 matérias em Prioridade Alta, Média e Manutenção com roteiro diário de reta final, revisão espaçada e adaptação para 4 semanas.'
     },
     {
-      src: 'assets/img/preview-conteudo-resolvido.webp',
+      src: 'assets/img/preview-conteudo-resolvido.webp?v=68287343',
       alt: 'Página 6 do Mapa da Aprovação CFC: Contabilidade Geral com tabelas e exemplos resolvidos',
       title: 'Página 6 · Tabelas Comparativas e Exemplos Resolvidos',
       text: 'Teoria objetiva direta ao ponto com quadros de regras, fórmulas em destaque e cálculos conferidos passo a passo para evitar pegadinhas clássicas.'
     },
     {
-      src: 'assets/img/preview-simulado-gabarito.webp',
+      src: 'assets/img/preview-simulado-gabarito.webp?v=71fd1cc5',
       alt: 'Página 47 do Mapa da Aprovação CFC: gabarito comentado e Rota de Retorno Imediato',
       title: 'Página 47 · Gabarito Comentado e Rota de Retorno',
       text: 'Correção comentada das 15 questões do simulado integrado com a Rota de Retorno Imediato: errou uma questão, volta direto para a página exata do conceito.'
     },
     {
-      src: 'assets/img/preview-bonus1-formulas.webp',
+      src: 'assets/img/preview-bonus1-formulas.webp?v=850f95f7',
       alt: 'Página 1 do Bônus 1: Painel mestre de fórmulas essenciais para revisão de véspera',
       title: 'Bônus 1 · Kit de Véspera Imprimível (Painel de Fórmulas)',
       text: 'Folha de revisão ativa para as últimas 48 horas antes da prova, reunindo fórmulas essenciais, glossário de siglas, 12 armadilhas recorrentes e checklist das 24h.'
     },
     {
-      src: 'assets/img/preview-bonus2-tracker.webp',
+      src: 'assets/img/preview-bonus2-tracker.webp?v=c4ffa3a3',
       alt: 'Página 1 do Bônus 2: Tracker da Reta Final (8 Dias) e Meta dos 25 Pontos',
       title: 'Bônus 2 · Tracker da Reta Final (8 Dias) + Meta dos 25 Pontos',
       text: 'Cronograma imprimível com caixas de marcação por bloco de estudo e tabela estratégica para planejar seus 25+ acertos por disciplina.'
@@ -84,6 +84,23 @@
 
     if (!imgEl || !tabs.length) return;
 
+    // A primeira página da galeria só baixa quando o visitante chega perto dela
+    const loadFirstPage = () => {
+      if (!imgEl.dataset.src) return;
+      imgEl.src = imgEl.dataset.src;
+      delete imgEl.dataset.src;
+    };
+    if (typeof IntersectionObserver === 'function') {
+      const firstPageObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        loadFirstPage();
+        firstPageObserver.disconnect();
+      }, { rootMargin: '200px 0px' });
+      firstPageObserver.observe(imgEl);
+    } else {
+      loadFirstPage();
+    }
+
     let currentIndex = 0;
     let lastFocused = null;
 
@@ -91,6 +108,7 @@
       currentIndex = (index + PREVIEW_PAGES.length) % PREVIEW_PAGES.length;
       const item = PREVIEW_PAGES[currentIndex];
 
+      delete imgEl.dataset.src;
       imgEl.src = item.src;
       imgEl.alt = item.alt;
       if (titleEl) titleEl.textContent = item.title;
