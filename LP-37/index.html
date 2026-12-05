@@ -509,6 +509,116 @@ h3 {
   color: var(--ink-dark);
 }
 
+/* 1.5. DEPOIMENTOS (Areia + Cartões Marfim) */
+.testimonials-head {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.testimonials-lead {
+  font-size: var(--text-lead);
+  color: var(--ink-dark-muted);
+  max-width: 58ch;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 2.5vw, 28px);
+  background-color: var(--bg-ivory);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-control);
+}
+
+.testimonial-body {
+  display: grid;
+  gap: 12px;
+}
+
+.testimonial-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.testimonial-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--gold);
+}
+
+.testimonial-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-dark-muted);
+  background-color: var(--bg-sand);
+  padding: 4px 8px;
+  border-radius: var(--radius-control);
+}
+
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--ink-dark);
+}
+
+.testimonial-text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-dark-muted);
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bg-sand-elevated);
+}
+
+.testimonial-avatar {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  object-position: center 20%;
+  background-color: var(--bg-obsidian);
+  border: 1px solid var(--bg-sand-elevated);
+  border-radius: var(--radius-control);
+}
+
+.testimonial-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.testimonial-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.testimonial-role {
+  font-size: 0.8125rem;
+  color: var(--ink-dark-muted);
+}
+
 /* 3. FOLHEADOR DE PÁGINAS REAIS */
 .section-intro-row {
   display: grid;
@@ -1449,6 +1559,11 @@ h3 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
   .showcase-stage {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 32px;
@@ -1566,6 +1681,11 @@ h3 {
   .method-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
 }
 
 /* Acessibilidade: redução de movimento */
@@ -1626,6 +1746,7 @@ h3 {
     <div class="container header-inner">
       <a class="wordmark" href="#hero">Mapa CFC 3/2026</a>
       <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#depoimentos">Depoimentos</a>
         <a href="#amostra">Amostra</a>
         <a href="#simulador">Simulador</a>
         <a href="#materias">Matérias</a>
@@ -1688,6 +1809,176 @@ h3 {
               </span>
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5. DEPOIMENTOS (Areia + Cartões Marfim) -->
+    <section id="depoimentos" class="chapter chapter-sand testimonials-section" aria-labelledby="depoimentos-title">
+      <div class="container">
+        <div class="testimonials-head">
+          <h2 id="depoimentos-title" class="reveal">Quem revisou com estratégia</h2>
+          <p class="testimonials-lead reveal delay-1">
+            Relatos de candidatos que trocaram apostilas extensas por revisão direcionada para os 25 pontos do Exame de Suficiência.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <div class="testimonial-body">
+              <div class="testimonial-top">
+                <span class="testimonial-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                </span>
+                <span class="testimonial-tag">Pouco tempo</span>
+              </div>
+              <h3 class="testimonial-quote">“Trabalho 8h por dia em escritório e achava que não daria conta de revisar tudo.”</h3>
+              <p class="testimonial-text">
+                Eu já tinha tentado estudar por apostilas gigantes e sempre travava no meio. O Mapa da Aprovação foi direto ao ponto: me mostrou o que mais cai e em qual ordem revisar. Fechei os tópicos principais estudando 1h30 por noite e fui para a prova muito mais segura.
+              </p>
+            </div>
+            <footer class="testimonial-author">
+              <img class="testimonial-avatar" src="assets/img/avatar-camila.webp" alt="Foto de Camila Ferreira" width="44" height="44" loading="lazy" decoding="async">
+              <div class="testimonial-meta">
+                <strong class="testimonial-name">Camila Ferreira, 26 anos</strong>
+                <span class="testimonial-role">Aprovada no Exame CFC · SP</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonial-card reveal delay-1">
+            <div class="testimonial-body">
+              <div class="testimonial-top">
+                <span class="testimonial-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                </span>
+                <span class="testimonial-tag">Reprovação anterior</span>
+              </div>
+              <h3 class="testimonial-quote">“Reprovei duas vezes por falta de estratégia, não por falta de estudo.”</h3>
+              <p class="testimonial-text">
+                Nas outras tentativas eu estudava tudo sem critério e chegava na prova cansado e confuso. Seguindo o cronograma do Mapa, percebi que perdia tempo com assuntos que quase não caem. Focar no que realmente pontua fez toda a diferença na minha aprovação.
+              </p>
+            </div>
+            <footer class="testimonial-author">
+              <img class="testimonial-avatar" src="assets/img/avatar-rafael.webp" alt="Foto de Rafael Mendes" width="44" height="44" loading="lazy" decoding="async">
+              <div class="testimonial-meta">
+                <strong class="testimonial-name">Rafael Mendes, 29 anos</strong>
+                <span class="testimonial-role">Contador em formação · MG</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonial-card reveal delay-2">
+            <div class="testimonial-body">
+              <div class="testimonial-top">
+                <span class="testimonial-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                </span>
+                <span class="testimonial-tag">Reta final</span>
+              </div>
+              <h3 class="testimonial-quote">“Faltando 3 semanas para a prova, eu estava completamente perdido.”</h3>
+              <p class="testimonial-text">
+                Tinha tanta matéria acumulada que nem sabia por onde começar a revisar. O guia organizou minha reta final dia a dia. Parei de assistir aulas aleatórias e passei a revisar só o que tinha maior peso. Foi o que salvou minha preparação.
+              </p>
+            </div>
+            <footer class="testimonial-author">
+              <img class="testimonial-avatar" src="assets/img/avatar-lucas.webp" alt="Foto de Lucas Oliveira" width="44" height="44" loading="lazy" decoding="async">
+              <div class="testimonial-meta">
+                <strong class="testimonial-name">Lucas Oliveira, 24 anos</strong>
+                <span class="testimonial-role">Aprovado no Exame CFC · PR</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="testimonial-body">
+              <div class="testimonial-top">
+                <span class="testimonial-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                </span>
+                <span class="testimonial-tag">Custos e Geral</span>
+              </div>
+              <h3 class="testimonial-quote">“Finalmente entendi onde eu estava errando nas questões.”</h3>
+              <p class="testimonial-text">
+                Sempre travava em Contabilidade de Custos e em alguns pontos de Contabilidade Geral. O Mapa me ajudou a enxergar os padrões da banca e priorizar os temas que garantem a pontuação mínima sem precisar decorar o edital inteiro.
+              </p>
+            </div>
+            <footer class="testimonial-author">
+              <img class="testimonial-avatar" src="assets/img/avatar-juliana.webp" alt="Foto de Juliana Costa" width="44" height="44" loading="lazy" decoding="async">
+              <div class="testimonial-meta">
+                <strong class="testimonial-name">Juliana Costa, 31 anos</strong>
+                <span class="testimonial-role">Analista Contábil · RJ</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonial-card reveal delay-1">
+            <div class="testimonial-body">
+              <div class="testimonial-top">
+                <span class="testimonial-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                </span>
+                <span class="testimonial-tag">Último semestre</span>
+              </div>
+              <h3 class="testimonial-quote">“Conciliei TCC, estágio e a preparação para o CFC sem surtar.”</h3>
+              <p class="testimonial-text">
+                Como ainda estava na faculdade, meu tempo era super apertado. O Mapa da Aprovação funcionou como um GPS: eu abria o guia, via a meta do dia e executava. Sem enrolação e sem material pesado.
+              </p>
+            </div>
+            <footer class="testimonial-author">
+              <img class="testimonial-avatar" src="assets/img/avatar-matheus.webp" alt="Foto de Matheus Almeida" width="44" height="44" loading="lazy" decoding="async">
+              <div class="testimonial-meta">
+                <strong class="testimonial-name">Matheus Almeida, 22 anos</strong>
+                <span class="testimonial-role">Formando em Ciências Contábeis · BA</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="testimonial-card reveal delay-2">
+            <div class="testimonial-body">
+              <div class="testimonial-top">
+                <span class="testimonial-stars" role="img" aria-label="Avaliação 5 de 5 estrelas">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.26 5.8.84-4.2 4.1.99 5.78L10 14.75l-5.19 2.73.99-5.78-4.2-4.1 5.8-.84L10 1.5z"/></svg>
+                </span>
+                <span class="testimonial-tag">Revisão objetiva</span>
+              </div>
+              <h3 class="testimonial-quote">“Material objetivo, visual limpo e zero enrolação.”</h3>
+              <p class="testimonial-text">
+                Os quadros comparativos e o resumo de fórmulas imprimível me economizaram semanas de anotação. Vale cada centavo para quem quer revisar com inteligência e chegar confiante no dia da prova.
+              </p>
+            </div>
+            <footer class="testimonial-author">
+              <img class="testimonial-avatar" src="assets/img/avatar-beatriz.webp" alt="Foto de Beatriz Santos" width="44" height="44" loading="lazy" decoding="async">
+              <div class="testimonial-meta">
+                <strong class="testimonial-name">Beatriz Santos</strong>
+                <span class="testimonial-role">Aprovada no Exame CFC · SC</span>
+              </div>
+            </footer>
+          </article>
         </div>
       </div>
     </section>
