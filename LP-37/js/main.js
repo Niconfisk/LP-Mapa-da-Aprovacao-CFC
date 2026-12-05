@@ -303,11 +303,15 @@
       return;
     }
 
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+
     const animateIn = (el) => {
       if (el.dataset.animated === '1') return;
       el.dataset.animated = '1';
       el.classList.add('is-visible');
       if (typeof el.animate !== 'function') return;
+      // No celular o topo aparece direto, sem esmaecer o que já foi pintado
+      if (isMobile && el.closest('.hero-media, .hero-copy, .hero')) return;
 
       let delay = 0;
       if (el.classList.contains('delay-1')) delay = 60;
@@ -358,17 +362,22 @@
     };
 
     if (reduceMotion) {
-      video.removeAttribute('autoplay');
       video.pause();
       setTapToPlayCopy();
     } else {
       video.muted = true;
-      const playAttempt = video.play();
-      if (playAttempt && typeof playAttempt.catch === 'function') {
-        playAttempt.catch(() => {
-          setTapToPlayCopy();
-        });
-      }
+      // O vídeo só começa a baixar depois que a página terminou de carregar
+      const startPreview = () => {
+        if (!video.paused) return;
+        const playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === 'function') {
+          playAttempt.catch(() => {
+            setTapToPlayCopy();
+          });
+        }
+      };
+      if (document.readyState === 'complete') startPreview();
+      else window.addEventListener('load', startPreview, { once: true });
     }
 
     let unmuted = false;
