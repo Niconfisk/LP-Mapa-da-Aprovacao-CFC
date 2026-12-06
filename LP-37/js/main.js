@@ -6,6 +6,7 @@
   const OFFER_CONFIG = {
     priceNumber: 37.00,
     priceFormatted: 'R$ 37,00',
+    priceShort: 'R$ 37',
     installments: '8x de R$ 5,47',
     guaranteeDays: 7
   };
@@ -54,6 +55,9 @@
   function syncOfferConfig() {
     document.querySelectorAll('[data-offer-price]').forEach((el) => {
       el.textContent = OFFER_CONFIG.priceFormatted;
+    });
+    document.querySelectorAll('[data-offer-price-short]').forEach((el) => {
+      el.textContent = OFFER_CONFIG.priceShort;
     });
     document.querySelectorAll('[data-offer-installments]').forEach((el) => {
       el.textContent = OFFER_CONFIG.installments;
@@ -368,36 +372,11 @@
   function initHeroVsl() {
     const video = document.getElementById('hero-vsl-video');
     const overlay = document.getElementById('vsl-sound-overlay');
-    const overlayTitle = document.getElementById('vsl-overlay-title');
-    const overlaySub = document.getElementById('vsl-overlay-sub');
 
     if (!video || !overlay) return;
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const setTapToPlayCopy = () => {
-      if (overlayTitle) overlayTitle.textContent = 'Assistir apresentação (58s)';
-      if (overlaySub) overlaySub.textContent = 'Toque para reproduzir com som';
-    };
-
-    if (reduceMotion) {
-      video.pause();
-      setTapToPlayCopy();
-    } else {
-      video.muted = true;
-      // O vídeo só começa a baixar depois que a página terminou de carregar
-      const startPreview = () => {
-        if (!video.paused) return;
-        const playAttempt = video.play();
-        if (playAttempt && typeof playAttempt.catch === 'function') {
-          playAttempt.catch(() => {
-            setTapToPlayCopy();
-          });
-        }
-      };
-      if (document.readyState === 'complete') startPreview();
-      else window.addEventListener('load', startPreview, { once: true });
-    }
-
+    // O vídeo só baixa quando a pessoa toca: a primeira tela fica leve
+    // e o texto do topo é o que aparece primeiro.
     let unmuted = false;
     const firedMilestones = new Set();
 
@@ -427,6 +406,27 @@
           }));
         }
       });
+    });
+  }
+
+  // Dias até a prova (13/12/2026, 10h de Brasília), contados pelo calendário de Brasília.
+  // Depois do início da prova o <head> já marcou a página como pós-prova.
+  const EXAM_START = Date.UTC(2026, 11, 13, 13, 0, 0); // 10h BRT = 13h UTC
+  function daysUntilExam(now) {
+    const brtMidnight = (t) => Math.floor((t - 3 * 3600000) / 86400000);
+    return brtMidnight(EXAM_START) - brtMidnight(now);
+  }
+
+  function initExamCountdown() {
+    const now = Date.now();
+    if (now >= EXAM_START) return;
+    const days = daysUntilExam(now);
+    let label;
+    if (days <= 0) label = 'é hoje, às 10h';
+    else if (days === 1) label = 'é amanhã';
+    else label = `faltam ${days} dias`;
+    document.querySelectorAll('[data-days-left]').forEach((el) => {
+      el.textContent = label;
     });
   }
 
@@ -470,6 +470,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initSectionNav();
     syncOfferConfig();
+    initExamCountdown();
     initHeroVsl();
     initShowcaseAndLightbox();
     initSimulator();

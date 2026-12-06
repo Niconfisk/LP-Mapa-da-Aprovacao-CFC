@@ -43,6 +43,12 @@
     }
   }
 
+  function safeClarity(...args) {
+    if (typeof window.clarity === 'function') {
+      window.clarity(...args);
+    }
+  }
+
   function initCheckoutLinks() {
     const finalUrl = buildCheckoutUrl(TRACKING_CONFIG.checkoutUrl);
     const ctas = document.querySelectorAll('[data-checkout-cta]');
@@ -52,6 +58,7 @@
 
       cta.addEventListener('click', (event) => {
         const location = cta.getAttribute('data-checkout-cta') || 'unknown';
+        safeClarity('event', `cta_${location}`);
         safeFbq('track', 'InitiateCheckout', {
           content_name: TRACKING_CONFIG.contentName,
           content_type: 'product',
@@ -100,6 +107,7 @@
 
   function initVslTracking() {
     document.addEventListener('cfc:vsl-unmute', () => {
+      safeClarity('event', 'vsl_play');
       safeFbq('trackCustom', 'VSLUnmute', {
         content_name: TRACKING_CONFIG.contentName
       });
@@ -115,7 +123,49 @@
     });
   }
 
+  // Rolagem real (25/50/75/90%) e seção alcançada, para comparar com a versão anterior
+  function initScrollDepth() {
+    const marks = [25, 50, 75, 90];
+    const fired = new Set();
+    let scheduled = false;
+    const check = () => {
+      scheduled = false;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      if (max <= 0) return;
+      const pct = (window.scrollY / max) * 100;
+      marks.forEach((m) => {
+        if (pct >= m && !fired.has(m)) {
+          fired.add(m);
+          safeClarity('event', `scroll_${m}`);
+        }
+      });
+      if (fired.size === marks.length) window.removeEventListener('scroll', onScroll);
+    };
+    const onScroll = () => {
+      if (scheduled) return;
+      scheduled = true;
+      window.requestAnimationFrame(check);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    if (typeof IntersectionObserver !== 'function') return;
+    const seen = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const id = entry.target.id;
+        if (entry.isIntersecting && id && !seen.has(id)) {
+          seen.add(id);
+          safeClarity('event', `viu_${id}`);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('main section[id]').forEach((el) => io.observe(el));
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initScrollDepth();
     initCheckoutLinks();
     initViewContentObserver();
     initVslTracking();
