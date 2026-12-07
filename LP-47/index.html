@@ -375,7 +375,7 @@ h3 {
 }
 
 .hero-media {
-  order: 6;
+  order: 3;
   min-width: 0;
   width: 100%;
   display: flex;
@@ -383,7 +383,7 @@ h3 {
 }
 
 .hero-actions {
-  order: 3;
+  order: 4;
   display: grid;
   gap: 12px;
   margin-top: 4px;
@@ -405,7 +405,7 @@ h3 {
 }
 
 .hero-trust {
-  order: 4;
+  order: 5;
   font-size: var(--text-small);
   color: var(--ink-light-muted);
 }
@@ -1922,6 +1922,14 @@ h3 {
         c.__cfcLoadClarity=function(){var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);};
     })(window, document, "clarity", "script", "zo6vewh8g4");
+    // Registra no Clarity a mensagem de cada erro de script, para filtrar as gravações
+    window.addEventListener('error', function(e){
+      try {
+        var src = (e.filename || '').split('/').pop().split('?')[0] || 'inline';
+        clarity('set', 'js_error', (src + ': ' + (e.message || 'sem mensagem')).slice(0, 120));
+        clarity('event', 'js_error');
+      } catch (_) {}
+    });
     (function(w){
       var done=false;
       function go(){ if(done) return; done=true;
@@ -1945,8 +1953,8 @@ h3 {
     <div class="container header-inner">
       <a class="wordmark" href="#hero">Mapa CFC 3/2026</a>
       <nav class="header-nav" aria-label="Navegação principal">
-        <a href="#depoimentos">Depoimentos</a>
         <a href="#amostra">Amostra</a>
+        <a href="#depoimentos">Depoimentos</a>
         <a href="#oferta">Oferta</a>
         <a href="#faq">Dúvidas</a>
         <a href="#simulador">Simulador</a>
@@ -1962,7 +1970,7 @@ h3 {
         <div class="hero-copy">
           <p class="hero-deadline">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2.5M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span>Prova em 13/12 · <strong data-days-left>faltam 8 dias</strong></span>
+            <span>Prova em 13/12 · <strong data-days-left>reta final</strong></span>
           </p>
           <div class="post-exam-notice" role="status">
             <h2>A prova de 13/12 já aconteceu</h2>
@@ -1970,7 +1978,7 @@ h3 {
           </div>
           <h1 id="hero-title" class="reveal">Não deixe faltar 1 questão de novo.</h1>
           <p class="hero-lead reveal delay-1">
-            São <strong>25 acertos em 50</strong>, sem nota mínima por matéria. O plano da reta final mostra o que mais pontua e o que revisar em cada um dos dias até a prova.
+            Bastam <strong>25 acertos em 50</strong>. O plano mostra o que revisar em cada dia até a prova.
           </p>
           <div class="hero-actions reveal delay-2">
             <a class="btn btn-gold btn-primary" href="https://pay.cakto.com.br/hwmr96g_1391662" data-checkout-cta="hero">Quero o plano · <span data-offer-price-short>R$ 47</span></a>
@@ -1979,13 +1987,6 @@ h3 {
           <p class="hero-trust reveal delay-3">
             PDF na hora no seu e-mail · Garantia de 7 dias · Pix ou cartão
           </p>
-          <figure class="hero-proof">
-            <img src="assets/img/avatar-rafael.webp?v=a6a9d10a" alt="" width="44" height="44" decoding="async">
-            <blockquote>
-              <p>“Reprovei duas vezes por falta de estratégia, não por falta de estudo.”</p>
-              <figcaption>Rafael Mendes · MG · <a href="#depoimentos">ver relatos</a></figcaption>
-            </blockquote>
-          </figure>
         </div>
 
         <div class="hero-media">
@@ -2056,6 +2057,53 @@ h3 {
       </div>
     </section>
 
+    <section id="amostra" class="chapter chapter-ivory" aria-labelledby="amostra-title" data-track-viewcontent="true">
+      <div class="container">
+        <div class="section-intro-row">
+          <h2 id="amostra-title" class="reveal">Veja páginas reais do guia</h2>
+          <p class="section-desc reveal delay-1">
+            Selecione uma página abaixo ou deslize para inspecionar a diagramação, as tabelas comparativas, os cálculos conferidos e os bônus incluídos no pacote.
+          </p>
+        </div>
+
+        <div class="showcase-shell">
+          <div class="showcase-tabs" role="tablist" aria-label="Páginas reais do material">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-preview-index="0">Edital e Regras</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-preview-index="1">Plano 14 Dias</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-preview-index="2">Exemplos e Tabelas</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-preview-index="3">Gabarito e Rota</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-preview-index="4">Bônus 1 · Fórmulas</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-preview-index="5">Bônus 2 · Tracker</button>
+          </div>
+
+          <div class="showcase-stage reveal delay-1">
+            <div class="showcase-frame" id="showcase-swipe-zone">
+              <button type="button" class="showcase-zoom-trigger" id="open-lightbox-btn" aria-label="Ampliar página selecionada">
+                <img id="showcase-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1415'/%3E" data-src="assets/img/preview-edital-regras.webp?v=c4206d24" alt="Página 3 do Mapa da Aprovação CFC: regras oficiais do Edital 3/2026" width="1000" height="1415" loading="lazy" decoding="async">
+                <span class="zoom-hint">Toque para ampliar</span>
+              </button>
+            </div>
+
+            <div class="showcase-meta">
+              <h3 id="showcase-caption-title">Página 3 · Regras Oficiais do Edital 3/2026</h3>
+              <p id="showcase-caption-text">
+                Resumo conferido do edital publicado em 05/10/2026: 50 questões (A–D), aprovação com 25 pontos, calculadoras permitidas (HP 12C, Casio FX-82MS) e horários oficiais.
+              </p>
+              <div class="showcase-controls">
+                <button type="button" class="btn-outline-dark" id="prev-preview-btn" aria-label="Página anterior">Anterior</button>
+                <span class="preview-counter" id="preview-counter">1 de 6</span>
+                <button type="button" class="btn-outline-dark" id="next-preview-btn" aria-label="Próxima página">Próxima</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-cta section-cta-dark reveal">
+          <a class="btn btn-gold" href="https://pay.cakto.com.br/hwmr96g_1391662" data-checkout-cta="amostra">Quero o plano · <span data-offer-price-short>R$ 47</span></a>
+          <p>PDF na hora · Garantia de 7 dias</p>
+        </div>
+      </div>
+    </section>
+
     <!-- 1.5. DEPOIMENTOS (Areia + Cartões Marfim) -->
     <section id="depoimentos" class="chapter chapter-sand testimonials-section" aria-labelledby="depoimentos-title">
       <div class="container">
@@ -2081,7 +2129,7 @@ h3 {
               </div>
               <h3 class="testimonial-quote">“Trabalho 8h por dia em escritório e achava que não daria conta de revisar tudo.”</h3>
               <p class="testimonial-text">
-                Eu já tinha tentado estudar por apostilas gigantes e sempre travava no meio. O Mapa da Aprovação foi direto ao ponto: me mostrou o que mais cai e em qual ordem revisar. Fechei os tópicos principais estudando 1h30 por noite e fui para a prova muito mais segura.
+                Eu já tinha tentado estudar por apostilas gigantes e sempre travava no meio. O Mapa da Aprovação foi direto ao ponto: me mostrou o que mais cai e em qual ordem revisar. Fechei os tópicos principais estudando 1h30 por noite e vou para a prova muito mais segura.
               </p>
             </div>
             <footer class="testimonial-author">
@@ -2107,7 +2155,7 @@ h3 {
               </div>
               <h3 class="testimonial-quote">“Reprovei duas vezes por falta de estratégia, não por falta de estudo.”</h3>
               <p class="testimonial-text">
-                Nas outras tentativas eu estudava tudo sem critério e chegava na prova cansado e confuso. Seguindo o cronograma do Mapa, percebi que perdia tempo com assuntos que quase não caem. Focar no que realmente pontua fez toda a diferença.
+                Nas outras tentativas eu estudava tudo sem critério e chegava na prova cansado e confuso. Seguindo o cronograma do Mapa, percebi que perdia tempo com assuntos que quase não caem. Focar no que realmente pontua vai fazer toda a diferença.
               </p>
             </div>
             <footer class="testimonial-author">
@@ -2231,52 +2279,6 @@ h3 {
     </section>
 
     <!-- 3. FOLHEIE O GUIA POR DENTRO (Areia) -->
-    <section id="amostra" class="chapter chapter-ivory" aria-labelledby="amostra-title" data-track-viewcontent="true">
-      <div class="container">
-        <div class="section-intro-row">
-          <h2 id="amostra-title" class="reveal">Veja páginas reais do guia</h2>
-          <p class="section-desc reveal delay-1">
-            Selecione uma página abaixo ou deslize para inspecionar a diagramação, as tabelas comparativas, os cálculos conferidos e os bônus incluídos no pacote.
-          </p>
-        </div>
-
-        <div class="showcase-shell">
-          <div class="showcase-tabs" role="tablist" aria-label="Páginas reais do material">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-preview-index="0">Edital e Regras</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-preview-index="1">Plano 14 Dias</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-preview-index="2">Exemplos e Tabelas</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-preview-index="3">Gabarito e Rota</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-preview-index="4">Bônus 1 · Fórmulas</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-preview-index="5">Bônus 2 · Tracker</button>
-          </div>
-
-          <div class="showcase-stage reveal delay-1">
-            <div class="showcase-frame" id="showcase-swipe-zone">
-              <button type="button" class="showcase-zoom-trigger" id="open-lightbox-btn" aria-label="Ampliar página selecionada">
-                <img id="showcase-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1415'/%3E" data-src="assets/img/preview-edital-regras.webp?v=c4206d24" alt="Página 3 do Mapa da Aprovação CFC: regras oficiais do Edital 3/2026" width="1000" height="1415" loading="lazy" decoding="async">
-                <span class="zoom-hint">Toque para ampliar</span>
-              </button>
-            </div>
-
-            <div class="showcase-meta">
-              <h3 id="showcase-caption-title">Página 3 · Regras Oficiais do Edital 3/2026</h3>
-              <p id="showcase-caption-text">
-                Resumo conferido do edital publicado em 05/10/2026: 50 questões (A–D), aprovação com 25 pontos, calculadoras permitidas (HP 12C, Casio FX-82MS) e horários oficiais.
-              </p>
-              <div class="showcase-controls">
-                <button type="button" class="btn-outline-dark" id="prev-preview-btn" aria-label="Página anterior">Anterior</button>
-                <span class="preview-counter" id="preview-counter">1 de 6</span>
-                <button type="button" class="btn-outline-dark" id="next-preview-btn" aria-label="Próxima página">Próxima</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="section-cta section-cta-dark reveal">
-          <a class="btn btn-gold" href="https://pay.cakto.com.br/hwmr96g_1391662" data-checkout-cta="amostra">Quero o plano · <span data-offer-price-short>R$ 47</span></a>
-          <p>PDF na hora · Garantia de 7 dias</p>
-        </div>
-      </div>
-    </section>
 
     <!-- 6. DOIS BÔNUS IMPRIMÍVEIS INCLUSOS (Areia) -->
     <section id="bonus" class="chapter chapter-sand" aria-labelledby="bonus-title">
